@@ -68,7 +68,28 @@ Time complexity	O(n) average
 Space complexity	O(n)
 //longestConsecutive
   val arr = intArrayOf(100, 4, 200, 1, 3, 2)
-//brut force
+//HashSet + Sequence Traversal
+fun longestConsecutive(arr: IntArray): Int {
+
+    val set = arr.toHashSet()
+
+    var longest = 0
+
+    for (num in set) {
+
+        if (num - 1 !in set) {
+
+            var current = num
+            var count = 1
+
+            while (current + 1 in set) {
+                current++
+                count++
+            }
+
+            longest = maxOf(longest, count)
+        }
+    }
 //Sliding Window + HashSet
 fun longestSubstring(inp: String): Int {
     val set = HashSet<Char>()
